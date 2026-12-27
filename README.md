@@ -65,7 +65,23 @@ Omit the seed for a fresh draw. A question is optional. Keep it to yourself or i
 
 ## Tools and privacy
 
-The [tool reference](https://cosmicpass.app/mcp) covers 13 tools. The 12 read-only tools handle birth charts, chart rendering, transits, transit previews, compatibility, tarot draws, spreads, card meanings, rituals, follow-up questions and two help lookups. The remaining tool, `cosmicpass_delete_my_data`, permanently deletes matching data. Leave it disabled for these examples.
+The [tool reference](https://cosmicpass.app/mcp) covers 13 tools. The first 12 are read-only. Leave permanent deletion disabled for every example on this page.
+
+| MCP tool | When to use it |
+| --- | --- |
+| `cosmicpass_get_natal_chart` | Calculate placements and aspects. Omit the time for a local-noon estimate without houses or angles. |
+| `cosmicpass_render_chart` | Draw the wheel and return a text table of placements, angles and house cusps. Requires a time. |
+| `cosmicpass_get_current_transits` | Compare a timed chart with the sky now or at a chosen observation date. |
+| `cosmicpass_preview_transit_alerts` | Preview up to five highlights across 1–14 days. This preview needs a timed chart. |
+| `cosmicpass_get_compatibility` | Compare two timed charts for synastry. Ask both people for permission first. |
+| `cosmicpass_tarot_list_spreads` | See the three spreads, their positions and card counts. Start with an empty object {}. |
+| `cosmicpass_tarot_list_deck` | Look up a card’s upright and reversed meanings or browse the full 78-card deck. |
+| `cosmicpass_tarot_draw_spread` | Draw three, seven or ten cards. Only spreadId is required. Add a seed to repeat a draw. |
+| `cosmicpass_tarot_rituals` | Find upcoming lunar phases, prompts and suggested spreads. |
+| `cosmicpass_tarot_recommendations` | Get follow-up questions for a reading without drawing again. |
+| `search` | Find tools by topic using a query such as tarot. |
+| `fetch` | Read the accepted inputs for a help ID returned by search. |
+| `cosmicpass_delete_my_data` | Remove matching data permanently. Use only after confirming the intended records. Never use this tool to test the connection. |
 
 For a personal chart, provide the date, coordinates and time zone, plus a time if known. Leave out names, addresses and contact details. Get permission before using someone else’s birth details.
 
