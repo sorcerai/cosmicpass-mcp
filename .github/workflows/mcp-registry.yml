@@ -1,0 +1,25 @@
+name: Publish CosmicPass 0.3.0 to the MCP Registry
+on:
+  push:
+    branches: [registry/cosmicpass-0.3.0]
+    paths: [server.json]
+permissions:
+  id-token: write
+jobs:
+  publish:
+    if: github.repository == 'sorcerai/cosmicpass-mcp' && github.actor == 'sorcerai'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the release and publish the hosted server
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fsSL "https://raw.githubusercontent.com/sorcerai/cosmicpass-mcp/$GITHUB_SHA/server.json" -o server.json
+          echo "0ef4d3cb75f9d90521d78587630ffe26ef97a91c71b4ae88f1b957b15f74a8d3  server.json" | sha256sum --check
+          curl --retry 3 -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.45/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo "bc5788bfe84a5766eaed844a17116c12dc4ea1e90d840fa2fa723f7561d05a83  publisher.tar.gz" | sha256sum --check
+          tar -xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

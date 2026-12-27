@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sorcerai/cosmicpass",
+  "title": "CosmicPass — Astrology and Tarot",
+  "description": "Free birth chart wheels, transits, synastry and repeatable tarot spreads. No API key required.",
+  "version": "0.3.0",
+  "websiteUrl": "https://cosmicpass.app/mcp",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://mcp.cosmicpass.app/mcp" }
+  ]
+}
