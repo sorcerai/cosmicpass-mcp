@@ -4,6 +4,14 @@
 
 ## Connect
 
+### Claude
+
+[Open CosmicPass in the Claude directory](https://claude.ai/directory/cosmicpass) and add it to your account. If the listing shows **Added**, choose **Try in chat**. Ask Claude to list the available tarot spreads to check the connection without sharing personal details.
+
+The directory handles the server address. For manual setup or workspace help, see the [Claude setup guide](https://cosmicpass.app/install#claude).
+
+### ChatGPT and manual MCP setup
+
 | Setting | Value |
 | --- | --- |
 | Name | CosmicPass |
@@ -11,7 +19,6 @@
 | Transport | Streamable HTTP |
 | Authentication | None |
 
-- **[Claude](https://cosmicpass.app/install#claude)** — Open Connectors, add a custom connector, paste the server URL and select no sign-in. Enable CosmicPass in the conversation.
 - **[ChatGPT](https://cosmicpass.app/install#chatgpt)** — Add a custom MCP server in Plugins, enter the URL, select no authentication, review the tools and install. Select CosmicPass in a new chat.
 - **[Other MCP clients](https://cosmicpass.app/install#mcp)** — Add the remote HTTP server and use `tools/list` to inspect the current schemas.
 
