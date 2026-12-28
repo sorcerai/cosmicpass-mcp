@@ -1,6 +1,17 @@
-# CosmicPass · Astrology and tarot MCP server for Claude and ChatGPT
+# CosmicPass · Astrology and tarot MCP server for Claude, ChatGPT and Gemini CLI
 
-[CosmicPass](https://cosmicpass.app/) is a free remote Model Context Protocol server. One connection gives your assistant a birth chart wheel, transits, synastry and a 78-card tarot deck. No API key, CosmicPass account or local installation is required. This repository contains documentation and examples for the hosted service.
+[CosmicPass](https://cosmicpass.app/) is a free remote MCP server for natal charts and repeatable tarot readings. Connect once at `https://mcp.cosmicpass.app/mcp` over Streamable HTTP. CosmicPass requires no API key, account or local server. You still need access to your chosen assistant.
+
+**[Add to Claude](https://claude.ai/directory/cosmicpass) · [Set up ChatGPT](guides/chatgpt.md) · [Configure Gemini CLI](guides/gemini-cli.md) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sorcerai%2Fcosmicpass/versions/latest)**
+
+| What you have | What to ask for | Worked example |
+| --- | --- | --- |
+| Date, place and exact time | A natal wheel with houses and angles, plus a text table | [Chart and expected placements](#try-a-fictional-birth-chart) |
+| Date and place only | A local-noon estimate with the uncertain placements called out | [Birth chart without a birth time](https://cosmicpass.app/birth-chart) |
+| A spread you want to revisit | The same cards, positions and orientations using a fixed seed | [Draw twice with `lantern`](#draw-the-same-three-tarot-cards-twice) |
+| Two timed charts or a date to explore | Synastry, transits or upcoming highlights | [Tool reference](https://cosmicpass.app/mcp) |
+
+This repository contains setup guides and request examples for the hosted service.
 
 ## Connect
 
@@ -10,7 +21,7 @@
 
 The directory handles the server address. For manual setup or workspace help, see the [Claude setup guide](https://cosmicpass.app/install#claude).
 
-### ChatGPT and manual MCP setup
+### ChatGPT, Gemini CLI and other MCP clients
 
 | Setting | Value |
 | --- | --- |
@@ -19,7 +30,8 @@ The directory handles the server address. For manual setup or workspace help, se
 | Transport | Streamable HTTP |
 | Authentication | None |
 
-- **[ChatGPT](https://cosmicpass.app/install#chatgpt)** — Add a custom MCP server in Plugins, enter the URL, select no authentication, review the tools and install. Select CosmicPass in a new chat.
+- **[ChatGPT](guides/chatgpt.md)** — Add a custom MCP server in Plugins, choose no authentication and install. Select CosmicPass in a new chat.
+- **[Gemini CLI](guides/gemini-cli.md)** — Copy the four-tool configuration into `settings.json` and check discovery with `/mcp`.
 - **[Other MCP clients](https://cosmicpass.app/install#mcp)** — Add the remote HTTP server and use `tools/list` to inspect the current schemas.
 
 Custom connections depend on your client, plan and workspace settings. Clients that support MCP skills can use `cosmicpass-navigation` and `cosmicpass-tarot-reader`. The tools work independently.
